@@ -2,8 +2,18 @@ from django.db import models
 
 # Create your models here.
 
+class Promotion(models.Model):
+    description = models.CharField(max_length=255)
+    discount = models.FloatField()
+
 class Category(models.Model):
     name = models.CharField(max_length=255)
+    
+    class Meta:
+        ordering = ['name']
+        indexes = [
+            models.Index(fields=['name'])
+        ]
 
 class Product(models.Model):
     title = models.CharField(max_length=255)
@@ -11,6 +21,8 @@ class Product(models.Model):
     price = models.DecimalField(max_digits=8, decimal_places=2)
     inventory = models.PositiveSmallIntegerField()
     Category = models.ForeignKey(Category, on_delete=models.PROTECT)
+    Promotion = models.ManyToManyField(Promotion)
+    transport_cost = models.DecimalField(max_digits=8, decimal_places=2, default=0.00)
     
 class Order(models.Model):
     PENDING = 'P'
